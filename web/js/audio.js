@@ -1,0 +1,23 @@
+// Dźwięk syntezowany w locie: silnik, strzały, wybuchy i spokojna muzyka generowana losowo.
+export const opt={sound:true,music:true,invert:false,big:false,pit:false};
+try{Object.assign(opt,JSON.parse(localStorage.getItem('pogranicze-opt')||'{}'))}catch{}
+export const saveOpt=()=>{try{localStorage.setItem('pogranicze-opt',JSON.stringify(opt))}catch{}};
+let c=null,out,mus,eng,flt,noise,timer=0,step=0,root=0,tense=false;
+const hz=n=>110*2**(n/12),SC=[0,3,5,7,10,12,15,17,19,22];
+export function start(){if(c){if(c.state!=='running'&&c.state!=='closed')c.resume().catch(()=>{});return}
+  try{c=new AudioContext();out=c.createDynamicsCompressor();out.connect(c.destination);noise=c.createBuffer(1,c.sampleRate*2,c.sampleRate);const d=noise.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l=l*.97+(Math.random()*2-1)*.03;d[i]=l*9}
+    const s=c.createBufferSource();s.buffer=noise;s.loop=true;flt=c.createBiquadFilter();flt.type='lowpass';eng=c.createGain();eng.gain.value=0;s.connect(flt).connect(eng).connect(out);s.start();
+    mus=c.createGain();mus.gain.value=0;const dl=c.createDelay(1),fb=c.createGain();dl.delayTime.value=.46;fb.gain.value=.38;mus.connect(out);mus.connect(dl);dl.connect(fb).connect(dl);fb.connect(out);timer=setInterval(tick,420)}catch{c=null}}
+export function engine(a,mute){if(!eng)return;const t=c.currentTime,q=mute||!opt.sound;eng.gain.setTargetAtTime(q?0:.012+.15*Math.sqrt(a),t,.08);flt.frequency.setTargetAtTime(120+700*a,t,.1);mus.gain.setTargetAtTime(opt.music&&!document.hidden?.5:0,t,.6)}
+export const tension=v=>{tense=v};
+function env(node,g,a,d,to=out){const v=c.createGain(),t=c.currentTime;v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+a);v.gain.exponentialRampToValueAtTime(.0001,t+a+d);node.connect(v).connect(to);node.start(t);node.stop(t+a+d+.05)}
+function osc(type,f,f2,d){const o=c.createOscillator(),t=c.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);return o}
+export function beep(f=660,d=.12){if(c&&opt.sound)env(osc('square',f),.035,.004,d)}
+// strzał: ton opadający, niskie uderzenie i krótki trzask, żeby było go słychać mimo silnika i muzyki
+function shot(type,f,f2,d,g){g*=2.4;env(osc(type,f,f2,d),g,.002,d);env(osc('triangle',f2*.9,45,.1),g*.9,.001,.1);const s=c.createBufferSource(),h=c.createBiquadFilter();s.buffer=noise;h.type='highpass';h.frequency.value=900;const v=c.createGain(),t=c.currentTime;v.gain.setValueAtTime(g*1.5,t);v.gain.exponentialRampToValueAtTime(.0001,t+.05);s.connect(h).connect(v).connect(out);s.start(t,Math.random());s.stop(t+.06)}
+export function fx(k){if(!c||!opt.sound)return;if(k.startsWith('fire:gornik'))shot('sawtooth',{2:340,3:260}[k[11]]||420,{2:230,3:160}[k[11]]||300,.16,.15);if(k==='crack'||k==='bump'){env(osc('square',120,34,.35),.26,.002,.35);env(osc('sawtooth',300,50,.16),.05,.001,.16)}if(k==='fire:laser')shot('sawtooth',1500,220,.17,.17);if(k==='fire:laser2')shot('sawtooth',1150,300,.18,.17);if(k==='fire:laser3'){shot('sawtooth',820,120,.24,.2);env(osc('square',300,80,.14),.07,.001,.14)}if(k==='fire:plazma'){env(osc('sawtooth',160,40,.7),.22,.01,.7);env(osc('sine',520,90,.5),.2,.004,.5)}if(k.startsWith('ecm'))env(osc('square',2400,300,.5),.05,.004,.5);if(k==='fire:dzialko'){shot('square',210,60,.09,.17)}if(k==='fire:jon'){env(osc('sine',420,1250,.2),.36,.004,.22);env(osc('triangle',1900,500,.16),.1,.002,.16)}if(k==='shield')env(osc('triangle',900,300,.18),.24,.003,.18);if(k==='armor')env(osc('square',420,140,.12),.2,.002,.14);if(k==='hull')env(osc('square',150,50,.2),.28,.003,.22);if(k==='warn'){beep(980,.08);setTimeout(()=>beep(980,.08),160)}
+  if(k==='rocket'||k==='boom'||k==='jump'){const s=c.createBufferSource(),f=c.createBiquadFilter();s.buffer=noise;f.type='lowpass';const t=c.currentTime,d=k==='boom'?1.3:k==='jump'?2.6:.7;f.frequency.setValueAtTime(k==='rocket'?2600:k==='jump'?200:1300,t);f.frequency.exponentialRampToValueAtTime(k==='jump'?4000:70,t+d);const g=c.createGain();s.connect(f);const v=c.createGain();v.gain.setValueAtTime(k==='boom'?.75:.4,t);v.gain.exponentialRampToValueAtTime(.001,t+d);f.connect(v).connect(out);s.start(t);s.stop(t+d+.1)}}
+function tick(){if(!c||!opt.music||c.state!=='running'||document.hidden)return;const i=step++,pl=(n,g,d,type='triangle')=>env(osc(type,hz(n)),g,type==='sine'?1.4:.02,d,mus);
+  if(i%16===0){root=[0,-4,3,-2,5,-5][Math.floor(Math.random()*6)];for(const n of[root,root+7,root+12+(Math.random()<.5?3:5)]){pl(n,.055,6,'sine');pl(n+.07,.04,6,'sine')}}
+  if(tense){if(i%2===0)pl(root-12+(i%8===6?3:0),.13,.3,'square');if(Math.random()<.4)pl(root+12+SC[Math.floor(Math.random()*5)],.05,.25)}
+  else if(Math.random()<.3)pl(root+12+SC[Math.floor(Math.random()*SC.length)],.045,1.5)}
