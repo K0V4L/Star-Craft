@@ -1,0 +1,8 @@
+// szuka wywołań nieistniejących funkcji i brakujących eksportów (linie z !! to błędy)
+// w pustym folderze: npm i eslint@9 globals, potem: node <gra>/tools/lint.mjs <gra>/js
+import {createRequire} from 'module';const rq=createRequire(process.cwd()+'/x.js');const {Linter}=rq('eslint'),G=rq('globals');import fs from 'fs';
+const L=new Linter(),D=process.argv[2].replace(/\/?$/,'/'),ex={},src={};
+for(const f of fs.readdirSync(D)){const s=src[f]=fs.readFileSync(D+f,'utf8');for(const m of L.verify(s,[{languageOptions:{ecmaVersion:2024,sourceType:'module',globals:{...G.browser,THREE:'readonly'}},rules:{'no-undef':2,'no-const-assign':2,'no-dupe-keys':2,'no-dupe-args':2,'no-import-assign':2,'no-this-before-super':2,'no-unused-vars':[1,{args:'none',caughtErrors:'none'}]}}]))console.log(f,m.line+':'+m.column,m.severity===2?'!!':'  ',m.message);
+ const e=ex[f]=new Set();for(const m of s.matchAll(/export\s+(?:async\s+)?function\s*\*?\s*(\w+)/g))e.add(m[1]);const ast=L.getSourceCode().ast;for(const n of ast.body)if(n.type==='ExportNamedDeclaration'){if(n.declaration?.declarations)for(const d of n.declaration.declarations){if(d.id.name)e.add(d.id.name);else for(const q of d.id.properties||d.id.elements)e.add((q.value||q).name)}for(const q of n.specifiers)e.add(q.exported.name)}}
+for(const f in src){for(const m of src[f].matchAll(/import\s*\{([^}]*)\}\s*from\s*'\.\/([\w.]+)'/g))for(const n of m[1].split(',')){const k=n.trim().split(' as ')[0];if(k&&!ex[m[2]].has(k))console.log('!! brak eksportu',f,k,m[2])}
+ for(const m of src[f].matchAll(/import\s*\*\s*as\s*(\w+)\s*from\s*'\.\/([\w.]+)'/g))for(const u of src[f].matchAll(new RegExp('(?<![\\w.$])'+m[1]+'\\.(\\w+)','g')))if(!ex[m[2]].has(u[1]))console.log('!! brak',f,m[1]+'.'+u[1])}
