@@ -24,5 +24,5 @@ def render(k,W=W,H=H,Q=(-2.6,1.7,-2.2),raw=0):
   if raw: return Image.open('/tmp/fl.png').convert('RGBA')
   a=np.asarray(Image.open('/tmp/fl.png')).astype(float);al=a[...,3]>110;pal=np.array(P,float);o=pal[(((a[:,:,None,:3]-pal[None,None])*np.array([.55,.75,.42]))**2).sum(-1).argmin(-1)].astype(np.uint8);return np.dstack([o,(al*255).astype(np.uint8)])
 if __name__=='__main__':
- K=['gzik','krogulec','jaskolka','wol','bizon','tabor','wedrowiec','osa','rosomak','szerszen','nornik','kret','walen','szczur','hiena','warg'];im=np.concatenate([render(k) for k in K],0);Image.fromarray(im).save(here+'/data/fleet.png')
+ K=['gzik','krogulec','jaskolka','wol','bizon','tabor','wedrowiec','osa','rosomak','szerszen','nornik','kret','walen','szczur','hiena','warg','sroka','kuna','szakal','kornik','borsuk','dzik'];im=np.concatenate([render(k) for k in K],0);Image.fromarray(im).save(here+'/data/fleet.png')
  b=Image.new('RGBA',(W,H*len(K)),(31,29,43,255));b.alpha_composite(Image.fromarray(im));b.resize((W*4,H*4*len(K)),0).save('/tmp/fleet_sheet.png')

@@ -15,7 +15,7 @@ const G9=9.81, AP=112, TAU_AP=3;
 
 export function newState(){
   return{t:14400,seed:1+Math.floor(Math.random()*2e9),mode:'landed',at:'ziemia1',dir:null,F:'ziemia',r:[0,0,0],v:[0,0,0],q:[0,0,0,1],ql:[0,0,0,1],w:[0,0,0],
-    ctl:'assist',naped:1,kond:1,heatN:0,heatC:0,set:0,ap:null,gear:true,warp:1,target:'ziemia2',lift:0,thr:[0,0,0],dead:null,visited:['ziemia1'],fine:false,fuel:1,tank:1,eco:newTrade(),sys:'sol',systems:['sol'],ship:'krogulec',sk:1,eq:{n:'k2',tarcza:1,autopilot:1,chwytak:1},pay:14400,spent:0,hull:1,armor:1,rockets:0,shells:0,guns:['laser',null],gun:'laser',missions:[],taken:[],rep:0,law:{},plan:null,dep:null,hold:null,kills:0,trips:0,done:{},hangar:[],fight:null}}
+    ctl:'assist',naped:1,kond:1,heatN:0,heatC:0,set:0,ap:null,gear:true,warp:1,target:'ziemia2',lift:0,thr:[0,0,0],dead:null,visited:['ziemia1'],fine:false,fuel:1,tank:1,eco:newTrade(),sys:'sol',systems:['sol'],ship:'krogulec',sk:1,eq:{n:'k2',tarcza:1,autopilot:1,chwytak:1},pay:14400,spent:0,hull:1,armor:1,rockets:0,shells:0,guns:['laser',null],gun:'laser',missions:[],taken:[],rep:0,law:{},plan:null,dep:null,hold:null,kills:0,trips:0,done:{},hangar:[],depot:{},fight:null}}
 export function place(S,id){ // ustaw statek w porcie lub doku
   const o=byId[id];S.at=id;S.site=null;S.drill=false;S.ap=null;S.hold=null;S.set=0;S.w=[0,0,0];S.lift=0;S.dk=0;S.dead=null;S.thr=[0,0,0];S.warp=1;S.gear=true;
   if(o.isPort){S.mode='landed';S.F=o.body.id;S.dir=o.dir.slice();S.ql=qLook(anyNorth(o.dir),o.dir)}

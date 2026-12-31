@@ -21,9 +21,16 @@ export const classes={
  nornik:{name:'Nornik',role:'mały statek górniczy',kl:'w',tier:1,mass:42,cap:64,crew:1,gen:70,mw:3.2,tank:.9,hull:135,shield:55,speed:245,acc:52,turn:1.05,seats:0,price:14500,cam:[0,2,-4.6],size:10,guns:.8,pow:1.6},
  rosomak:{name:'Rosomak',role:'statek szturmowy',kl:'b',tier:2,mass:92,cap:60,crew:1,gen:80,mw:5.4,tank:1,hull:145,shield:120,speed:375,acc:77,turn:1.3,seats:0,price:27000,cam:[0,2.7,-7.6],size:14,guns:1.35},
  // statki pirackie; shield i guns są dobrane tak, żeby w rękach piratów Szczur walczył jak Osa, a Hiena jak Szerszeń
- szczur:{name:'Szczur',role:'mały statek rabusiów',kl:'p',tier:1,mass:32,cap:36,crew:1,gen:50,mw:3.4,tank:.9,hull:60,shield:80,speed:395,acc:84,turn:1.45,seats:0,price:14500,cam:[-.6,1.9,-3.4],size:9,guns:1.05,pow:.9},
- hiena:{name:'Hiena',role:'statek łupieżców',kl:'p',tier:2,mass:98,cap:64,crew:1,gen:72,mw:5.6,tank:1,hull:120,shield:240,speed:350,acc:70,turn:1.2,seats:1,price:39000,cam:[0,2.5,-7.8],size:16,guns:1.7,pow:1.25},
- warg:{name:'Warg',role:'okręt herszta',kl:'p',tier:3,mass:150,cap:100,crew:2,gen:84,mw:8,tank:1.2,hull:170,shield:330,speed:330,acc:62,turn:1.05,seats:2,price:79000,cam:[0,4.6,-10.8],size:22,guns:2,pow:1.3},
+ szczur:{name:'Szczur',role:'mały statek rabusiów',kl:'b',pir:1,tier:1,mass:32,cap:36,crew:1,gen:42,mw:2.83,tank:.9,hull:60,shield:80,speed:395,acc:84,turn:1.45,seats:0,price:14500,cam:[-.6,1.9,-3.4],size:9,guns:1.05,pow:.9},
+ hiena:{name:'Hiena',role:'statek łupieżców',kl:'b',pir:1,tier:2,mass:98,cap:64,crew:1,gen:60,mw:4.67,tank:1,hull:120,shield:240,speed:350,acc:70,turn:1.2,seats:1,price:39000,cam:[0,2.5,-7.8],size:16,guns:1.7,pow:1.25},
+ warg:{name:'Warg',role:'okręt herszta',kl:'b',pir:1,tier:3,mass:150,cap:100,crew:2,gen:70,mw:6.67,tank:1.2,hull:170,shield:330,speed:330,acc:62,turn:1.05,seats:2,price:79000,cam:[0,4.6,-10.8],size:22,guns:2,pow:1.3},
+ // pirackie kurierskie i wydobywcze (życzenie użytkownika 2026-12-31: w każdej klasie statki pirackie na wszystkich trzech poziomach)
+ sroka:{name:'Sroka',role:'statek przemytnika',kl:'k',pir:1,tier:1,mass:68,cap:58,crew:1,gen:58,mw:3.7,tank:1,hull:75,shield:90,speed:368,acc:77,turn:1.2,seats:2,price:19500,cam:[0,2.2,-5.1],size:12,guns:.9},
+ kuna:{name:'Kuna',role:'frachtowiec przemytników',kl:'k',pir:1,tier:2,mass:180,cap:175,crew:2,gen:72,mw:5.8,tank:1.2,hull:190,shield:170,speed:300,acc:52,turn:.8,seats:4,price:76000,cam:[0,2.9,-8.3],size:20,guns:1},
+ szakal:{name:'Szakal',role:'statek króla przemytu',kl:'k',pir:1,tier:3,mass:230,cap:215,crew:3,gen:80,mw:7.2,tank:1.7,hull:220,shield:230,speed:315,acc:54,turn:.8,seats:6,price:119000,cam:[0,4.2,-10],size:27,guns:1.1},
+ kornik:{name:'Kornik',role:'dziki górnik',kl:'w',pir:1,tier:1,mass:50,cap:76,crew:1,gen:62,mw:3.8,tank:.9,hull:105,shield:65,speed:252,acc:54,turn:1.05,seats:0,price:21500,cam:[0,2.7,-1.6],size:12,guns:.8,pow:1.3},
+ borsuk:{name:'Borsuk',role:'złodziej urobku',kl:'w',pir:1,tier:2,mass:125,cap:135,crew:1,gen:62,mw:5.2,tank:1,hull:135,shield:110,speed:248,acc:50,turn:.95,seats:0,price:44000,cam:[0,2.9,-3.6],size:16,guns:1},
+ dzik:{name:'Dzik',role:'kruszarka planetoid',kl:'w',pir:1,tier:3,mass:300,cap:340,crew:3,gen:84,mw:8,tank:1.3,hull:270,shield:240,speed:200,acc:29,turn:.58,seats:2,price:122000,cam:[0,7,-6.2],size:29,guns:1.1},
  fregata:{name:'Zawieja',role:'fregata',tank:1,hull:750,shield:420,speed:150,acc:18,turn:.3,size:48,guns:2.2,turret:3},
  krazownik:{name:'Gromnica',role:'krążownik',tank:1,hull:2100,shield:900,speed:70,acc:6,turn:.1,size:150,guns:3,turret:5}};
 // Sloty (życzenie użytkownika 2026-12-27): osłony, broń i moduły wydobywcze, dodatkowe wyposażenie. Napęd i kondensator zajmują po jednym slocie wyposażenia. Autopilot to program komputera pokładowego, slotu nie zajmuje
@@ -31,8 +38,9 @@ export const classes={
 export const KLASA={
  k:{name:'Kurierskie',one:'kurierska',info:'Szybkie, skaczą o 15% dalej.',j:1.15},
  b:{name:'Bitewne',one:'bitewna',info:'Tarcze i energia mocniejsze o 20%.',en:1.2,y:{tarcza:1.2}},
- w:{name:'Wydobywcze',one:'wydobywcza',info:'Wydobywają o 25% więcej. Udźwigną wiertnicę nawet na małym kadłubie.',ore:1.25,y:{czerpak:1.25,wiertnica:1.25}},
- p:{name:'Pirackie',one:'piracka',info:'O jeden slot więcej każdego rodzaju, ale słaby kadłub i wysoka cena.',slot:1}};
+ w:{name:'Wydobywcze',one:'wydobywcza',info:'Wydobywają o 25% więcej. Udźwigną wiertnicę nawet na małym kadłubie.',ore:1.25,y:{czerpak:1.25,wiertnica:1.25}}};
+// statek piracki (pir) należy do jednej z trzech klas, ma jej premię i jeden slot więcej każdego rodzaju
+export const PIRINFO='Statek piracki: o jeden slot więcej każdego rodzaju, ale słaby kadłub i wysoka cena.';
 // Premie pilota (życzenie użytkownika 2026-12-27), klucz to pierwsza litera portretu. sig: dodatkowy slot na sprzęt sygnałowy. Mnożą się z premią klasy
 export const RACE={
  c:{name:'człowiek',info:'Skok o 25% dalszy.',j:1.25},
@@ -51,12 +59,13 @@ export const SLOTKIND={o:'Osłony',b:'Broń i wydobycie',d:'Wyposażenie',s:'Syg
 // sprzęt sygnałowy: najpierw zajmuje slot sygnałowy cyborga i androida, reszta stoi w zwykłym wyposażeniu
 export const SIGNAL=['analizator','sledzenie'],inSignal=S=>SIGNAL.filter(k=>has(S,k)).slice(0,slots(S,'s'));
 export const kindOf=k=>/^(tarcza|wzmacniacz)/.test(k)?'o':/^(wiertnica|czerpak|kolektor)/.test(k)?'b':k==='autopilot'?'':'d';
-export const slotN=(c,k)=>CLS[c.tier].n[k]+((KLASA[c.kl]||{}).slot||0),slots=(S,k)=>k==='s'?race(S).sig||0:slotN(cls(S),k);
+export const slotN=(c,k)=>CLS[c.tier].n[k]+(c.pir?1:0),slots=(S,k)=>k==='s'?race(S).sig||0:slotN(cls(S),k);
 export const taken=(S,k)=>k==='s'?inSignal(S).length:Object.keys(GEAR).reduce((a,g)=>a+(kindOf(g)===k?has(S,g):0),0)+(k==='b'?S.guns.filter(Boolean).length:k==='o'&&armorKind(S)!=='brak'?1:k==='d'?2-inSignal(S).length:0);
 export const openSlots=(S,k)=>k?slots(S,k)-taken(S,k):9;
 export const roomFor=(S,k)=>openSlots(S,kindOf(k))+(SIGNAL.includes(k)?openSlots(S,'s'):0);
 // Uzbrojenie. Gniazdo: [x, y, z, skala] miejsca mocowania na kadłubie, od lewej burty do prawej.
-export const SLOTS={szczur:[[-2.5,1.04,-.6,.8],[.95,2.11,.9,.8],[2.5,1.18,1.4,.75]],hiena:[[-4.1,2.6,-1.2,1.05],[-1.75,2.92,5.2,.95],[0,3.06,-.6,1],[4,2.48,-.4,1]],warg:[[-5,4.32,-1.4,1.15],[-5,4.28,1.8,1.05],[0,4.05,-3.2,1.1],[0,4.82,9.9,1.15],[5,4.28,1.8,1.05],[5,4.32,-1.4,1.15]],nornik:[[-1,2.03,4.5,.75],[1,2.03,4.5,.75]],rosomak:[[-4.7,3.71,-1.6,1],[0,4.4,-1.6,1.1],[4.7,3.71,-1.6,1]],kret:[[-2.75,2.79,-1.3,1],[0,2.88,7.6,1],[2.75,2.79,-1.3,1]],walen:[[-6.2,6.88,-4.7,1.3],[-3,8.69,17,1.3],[0,8.77,11.5,1.3],[3,8.69,17,1.3],[6.2,6.88,-4.7,1.3]],gzik:[[0,2.64,0.35,1],[0,1.81,4.4,0.9]],wedrowiec:[[-4.2,2.81,7.6,1.05],[-1.35,2.83,6.3,1.1],[0,2.58,-5.7,1.1],[1.35,2.83,6.3,1.1],[4.2,2.81,7.6,1.05]],bizon:[[-3.3,4.75,-14.6,1.25],[0,4.95,14.8,1.3],[3.3,4.75,-14.6,1.25]],osa:[[-3,1.4,-1.6,.95],[3,1.4,-1.6,.95]],krogulec:[[-2,2.65,-1.2,1.05],[2,2.65,-1.2,1.05]],jaskolka:[[-1.9,3.86,-1,1.05],[1.9,3.86,-1,1.05]],wol:[[-3.3,3.75,-4.4,1.25],[3.3,3.75,-4.4,1.25]],
+export const SLOTS={sroka:[[-2,1.98,3.9,.7],[0,3.94,1.9,.8],[2,1.98,3.9,.7]],kuna:[[-1.2,4,5.7,1],[-1,4.5,-5.4,.95],[1,4.5,-5.4,.95],[1.2,4,5.7,1]],szakal:[[-3.7,4.3,5.1,1],[-3.6,4.6,-1,1],[0,6.85,-1,1.1],[0,5.65,7.8,1.15],[3.6,4.6,-1,1],[3.7,4.3,5.1,1]],kornik:[[-1.45,2.98,.9,.7],[0,3,2.8,.75],[1.45,2.98,.9,.7]],borsuk:[[-3.3,2.36,.6,.95],[0,3.45,-.3,.95],[0,3.65,5.4,.95],[3.3,2.36,.6,.95]],dzik:[[-3.3,6.3,-9.6,1.3],[-2.4,6.2,1.35,1.2],[-2.4,6.2,5.4,1.2],[2.4,6.2,1.35,1.2],[2.4,6.2,5.4,1.2],[3.3,6.3,-9.6,1.3]],
+ szczur:[[-2.5,1.04,-.6,.8],[.95,2.11,.9,.8],[2.5,1.18,1.4,.75]],hiena:[[-4.1,2.6,-1.2,1.05],[-1.75,2.92,5.2,.95],[0,3.06,-.6,1],[4,2.48,-.4,1]],warg:[[-5,4.32,-1.4,1.15],[-5,4.28,1.8,1.05],[0,4.05,-3.2,1.1],[0,4.82,9.9,1.15],[5,4.28,1.8,1.05],[5,4.32,-1.4,1.15]],nornik:[[-1,2.03,4.5,.75],[1,2.03,4.5,.75]],rosomak:[[-4.7,3.71,-1.6,1],[0,4.4,-1.6,1.1],[4.7,3.71,-1.6,1]],kret:[[-2.75,2.79,-1.3,1],[0,2.88,7.6,1],[2.75,2.79,-1.3,1]],walen:[[-6.2,6.88,-4.7,1.3],[-3,8.69,17,1.3],[0,8.77,11.5,1.3],[3,8.69,17,1.3],[6.2,6.88,-4.7,1.3]],gzik:[[0,2.64,0.35,1],[0,1.81,4.4,0.9]],wedrowiec:[[-4.2,2.81,7.6,1.05],[-1.35,2.83,6.3,1.1],[0,2.58,-5.7,1.1],[1.35,2.83,6.3,1.1],[4.2,2.81,7.6,1.05]],bizon:[[-3.3,4.75,-14.6,1.25],[0,4.95,14.8,1.3],[3.3,4.75,-14.6,1.25]],osa:[[-3,1.4,-1.6,.95],[3,1.4,-1.6,.95]],krogulec:[[-2,2.65,-1.2,1.05],[2,2.65,-1.2,1.05]],jaskolka:[[-1.9,3.86,-1,1.05],[1.9,3.86,-1,1.05]],wol:[[-3.3,3.75,-4.4,1.25],[3.3,3.75,-4.4,1.25]],
  szerszen:[[-6.1,1.75,-1.2,1.15],[-1.9,3.87,0.6,1.1],[0,4.16,3.6,1.1],[1.9,3.87,0.6,1.1],[6.1,1.75,-1.2,1.15]],tabor:[[-3.75,9.53,-21.3,1.3],[0,10.17,17.5,1.3],[3.75,9.53,-21.3,1.3]]};
 // rock: mnożnik obrażeń w skały (inna broń rozprasza większość urobku); ore: mnożnik urobku
 // e: energia jednego strzału z jednej sztuki, w MJ
@@ -72,7 +81,7 @@ export const WPN={
  rakiety:{name:'Wyrzutnia rakiet',e:0.6,s:'Rakiety',info:'Rakiety same lecą do wybranego celu.',price:3000,t:3,dmg:95,cool:1.2,heat:0,range:4000,ks:1,kh:1,ammo:4,cost:350},
  jon:{name:'Działo jonowe',e:1.1,s:'Jonowe',info:'Zdziera tarcze. Bez tarcz wróg chwilę nie strzela.',price:6500,t:6,ch:.7,dmg:10,cool:.32,heat:12,range:2400,ks:3,kh:.25},
  plazma:{name:'Akcelerator plazmy',e:14,s:'Plazma',info:'Jeden potężny strzał co dwie sekundy.',price:58000,t:30,min:120,ch:.22,dmg:190,cool:2,heat:46,range:2600,ks:1,kh:1.1}};
-export const STOCKGUN={szczur:['laser',null,null],hiena:['laser',null,null,'laser'],warg:['laser2',null,null,null,null,'laser2'],nornik:['gornik',null],rosomak:['laser',null,'laser'],kret:['gornik','laser',null],walen:['gornik',null,null,null,'gornik'],gzik:[null,null],osa:['laser',null],krogulec:['laser',null],jaskolka:['laser',null],wol:['laser',null],szerszen:['laser',null,null,null,'laser'],wedrowiec:[null,'laser',null,null,null],bizon:['laser',null,'laser'],tabor:['laser2',null,'laser2']};
+export const STOCKGUN={sroka:['laser',null,null],kuna:['laser',null,null,'laser'],szakal:['laser2',null,null,null,null,'laser2'],kornik:[null,'gornik',null],borsuk:['gornik','laser',null,null],dzik:['gornik',null,null,null,null,'gornik'],szczur:['laser',null,null],hiena:['laser',null,null,'laser'],warg:['laser2',null,null,null,null,'laser2'],nornik:['gornik',null],rosomak:['laser',null,'laser'],kret:['gornik','laser',null],walen:['gornik',null,null,null,'gornik'],gzik:[null,null],osa:['laser',null],krogulec:['laser',null],jaskolka:['laser',null],wol:['laser',null],szerszen:['laser',null,null,null,'laser'],wedrowiec:[null,'laser',null,null,null],bizon:['laser',null,'laser'],tabor:['laser2',null,'laser2']};
 // Napędy. Zasięg skoku w latach świetlnych = j / masa całego statku z ładunkiem. t: masa napędu
 export const DRIVE={
  i:{name:'Międzyplanetarny',t:2,j:0,price:800,info:'Lekki. Nie skacze do innych układów.'},
@@ -133,7 +142,7 @@ export const ARMOR={
  zywy:{name:'Samonaprawczy',info:'Zasklepia się sam, także w walce: 1% na sekundę.',add:.55,m:.065,regen:.01,price:c=>14000+150*c.mass,ch:.28}};
 export const armorKind=S=>ARMOR[S.eq.a]?S.eq.a:'brak',plate=S=>ARMOR[armorKind(S)];
 export const armorT=(S,a=armorKind(S))=>ARMOR[a].m?Math.max(1,Math.round(cls(S).mass*ARMOR[a].m)):0,armorPrice=(S,a=armorKind(S))=>ARMOR[a].price(cls(S));
-export const STOCK={szczur:{n:'k1',tarcza:1,autopilot:1,analizator:1,chwytak:1},hiena:{n:'k2',tarcza:2,autopilot:1,analizator:1,chwytak:1},warg:{n:'k2',tarcza:3,autopilot:1,analizator:1,chwytak:1},nornik:{n:'k1',tarcza:1,autopilot:1,czerpak:1,chwytak:1},rosomak:{n:'k2',tarcza:1,analizator:1,autopilot:1},gzik:{n:'i',autopilot:1},osa:{n:'k1',tarcza:1,analizator:1,autopilot:1},krogulec:{n:'k2',tarcza:1,autopilot:1,chwytak:1},jaskolka:{n:'k2',tarcza:1,analizator:1,autopilot:1},wol:{n:'k3',tarcza:1,analizator:1,autopilot:1},
+export const STOCK={sroka:{n:'k2',tarcza:1,autopilot:1,analizator:1},kuna:{n:'k3',tarcza:2,autopilot:1,analizator:1,chwytak:1},szakal:{n:'k3',tarcza:3,autopilot:1,analizator:1,chwytak:1},kornik:{n:'k1',tarcza:1,autopilot:1,czerpak:1,chwytak:1},borsuk:{n:'k2',tarcza:2,autopilot:1,wiertnica:1,chwytak:1,sonda:1},dzik:{n:'k3',tarcza:3,autopilot:1,analizator:1,wiertnica:3,chwytak:1,sonda:1,rafineria:1},szczur:{n:'k1',tarcza:1,autopilot:1,analizator:1,chwytak:1},hiena:{n:'k2',tarcza:2,autopilot:1,analizator:1,chwytak:1},warg:{n:'k2',tarcza:3,autopilot:1,analizator:1,chwytak:1},nornik:{n:'k1',tarcza:1,autopilot:1,czerpak:1,chwytak:1},rosomak:{n:'k2',tarcza:1,analizator:1,autopilot:1},gzik:{n:'i',autopilot:1},osa:{n:'k1',tarcza:1,analizator:1,autopilot:1},krogulec:{n:'k2',tarcza:1,autopilot:1,chwytak:1},jaskolka:{n:'k2',tarcza:1,analizator:1,autopilot:1},wol:{n:'k3',tarcza:1,analizator:1,autopilot:1},
  kret:{n:'k2',tarcza:1,autopilot:1,wiertnica:1,chwytak:1,sonda:1},bizon:{n:'k3',tarcza:2,analizator:1,autopilot:1},tabor:{n:'k4',tarcza:2,analizator:1,autopilot:1},
  szerszen:{n:'k2',tarcza:2,analizator:1,autopilot:1,chwytak:1},wedrowiec:{n:'k3',tarcza:2,analizator:1,autopilot:1,czerpak:1},walen:{n:'k3',tarcza:2,analizator:1,autopilot:1,wiertnica:3,chwytak:1,sonda:1,rafineria:1}};
 export const has=(S,k)=>S.eq[k]||0;
@@ -198,14 +207,14 @@ export function setGun(S,i,w){const o=S.guns[i]||null;if(!(i in S.guns)||o===w||
   if(w&&WPN[w].ammo)setAmmo(S,w,Math.min(ammoCap(S,w),ammo(S,w)+WPN[w].ammo));S.gun=active(S);apply(S);return''}
 export const ammoLot=(S,w)=>Math.min(ammoCap(S,w)-ammo(S,w),w==='rakiety'?1:Math.min(120,Math.floor(S.eco.kr/WPN[w].cost)||1));
 export function buyAmmo(S,w){const n=ammoLot(S,w),c=n*WPN[w].cost;if(n<=0||S.eco.kr<c)return false;S.eco.kr-=c;setAmmo(S,w,ammo(S,w)+n);return true}
-// kolejność według klas i poziomu; taka sama w art/fleet.py
-export const forSale=['gzik','krogulec','jaskolka','wol','bizon','tabor','wedrowiec','osa','rosomak','szerszen','nornik','kret','walen','szczur','hiena','warg'];
+// kolejność taka sama w art/fleet.py; nowe statki tylko na końcu, bo od kolejności zależy losowa oferta stoczni
+export const forSale=['gzik','krogulec','jaskolka','wol','bizon','tabor','wedrowiec','osa','rosomak','szerszen','nornik','kret','walen','szczur','hiena','warg','sroka','kuna','szakal','kornik','borsuk','dzik'];
 // statki pirackie sprzedają tylko porty w układach bez policji (NS)
-export const black=k=>classes[k].kl==='p';
+export const black=k=>!!classes[k].pir;
 // zasada użytkownika 2026-12-27: cyborg i android (nop) nie wsiądą do statku pirackiego
 export const NOPIR='Cyborg i android nie mogą latać statkami pirackimi.',banned=(S,k=S.ship)=>black(k)&&!!race(S).nop;
 // Oferta stoczni: losowa dla każdego portu, wymieniana co 12 dni. W małych bazach bywa jeden statek, w stoczniach i dużych portach więcej.
-const CHANCE={szczur:.5,hiena:.4,warg:.28,nornik:.36,rosomak:.28,kret:.34,walen:.2,gzik:.4,wedrowiec:.24,bizon:.22,osa:.42,krogulec:.42,jaskolka:.32,wol:.32,szerszen:.22,tabor:.16},TURN=12*86400;
+const CHANCE={sroka:.45,kuna:.34,szakal:.24,kornik:.42,borsuk:.32,dzik:.22,szczur:.5,hiena:.4,warg:.28,nornik:.36,rosomak:.28,kret:.34,walen:.2,gzik:.4,wedrowiec:.24,bizon:.22,osa:.42,krogulec:.42,jaskolka:.32,wol:.32,szerszen:.22,tabor:.16},TURN=12*86400;
 const size=p=>(p.name.startsWith('Stocznia')?.3:0)+(p.kind==='stolica'?.15:p.kind==='gornik'||p.kind==='wulkan'||p.kind==='lodowy'?-.08:0);
 const luck=(S,at,k='')=>{let x=7;for(const c of at+'/'+Math.floor(S.t/TURN)+'/'+(S.seed||1)+k)x=(x*131+c.charCodeAt(0))%2147483629;const r=()=>(x=(x*48271)%2147483647)/2147483647;x++;for(let i=0;i<4;i++)r();return r};
 // czy stocznia ma na składzie broń, napęd albo wyposażenie; ch: szansa, bez niej towar jest zawsze
