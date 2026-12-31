@@ -1,11 +1,12 @@
 // Walka: osobna symulacja w metrach wokół statku gracza; świat na ten czas stoi. Bez grafiki.
 import {add,sub,mul,mad,dot,cross,norm,len,clamp,limit,anyPerp,qRot,qLook,qToward,qMul,qAxis,qNorm,qConj} from './math.js';
-import {oreK,scoopRate,classes,cls,shape,maxHull,maxArmor,maxShield,SLOTS,WPN,count,live,damage,ammo,useAmmo,agility,on,plate,GEAR} from './ships.js';
+import {oreK,scoopRate,classes,cls,shape,maxHull,maxArmor,maxShield,SLOTS,WPN,count,live,damage,ammo,useAmmo,agility,on,plate,GEAR,PIR} from './ships.js';
 import * as En from './energy.js';
 import {goods,used,carries} from './trade.js';
 import {ROCK,GAS,FUELT,veinOf,veinMix,refined,mixOf,stow,rockBroken} from './mining.js';
 import {ZONE,zoneOf,policed,outlaw,cost,shift} from './law.js';
 const R=Math.random,rdir=()=>{let d;do d=[R()*2-1,R()*2-1,R()*2-1];while(len(d)>1||len(d)<.1);return norm(d)};
+const pirate=lv=>PIR[lv-1][Math.floor(R()*3)],lvl=c=>classes[c].pir?classes[c].tier:0; // losowy statek piracki danego poziomu
 const fw=q=>qRot(q,[0,0,-1]);
 function ship(c,side,p,o={}){const k=classes[c];return{c,side,p,v:[0,0,0],q:qLook(norm(mul(p,-1)),[0,1,0]),hp:k.hull*(o.k||1)*.62,mh:k.hull*(o.k||1)*.62,sh:k.shield*(o.k||1)*.5,ms:k.shield*(o.k||1)*.5,cool:R()*2,rc:6+R()*8,st:'atak',tt:0,name:o.name||k.name,boss:o.boss||null,k:o.k||1,...(o.cop?{cop:1}:o.hunt?{hunt:1}:{})}}
 // skała w roju: p, v, promień, wytrzymałość; duże pękają na mniejsze
@@ -34,9 +35,10 @@ function spawn(S,f,spec){const d=norm(add(fw(S.q),mul(rdir(),.5)));spec.foes.for
   (spec.allies||[]).forEach((c,i)=>f.ships.push(ship(c,0,add(f.me.p,add(mul(fw(S.q),-300-i*150),mul(rdir(),300))),{name:'Patrol'})))}
 // losowa zasadzka zależna od niebezpieczeństwa układu i wartości ładunku
 export function ambush(S,danger,hot){const v=Object.entries(S.eco.cargo).reduce((a,[g,n])=>a+goods.find(x=>x.id===g).base*n,0),pow=danger*1.6+Math.min(2.2,v/16000)+Math.min(1.5,S.kills/14)+(hot?.5:0),foes=[];let n=1+Math.floor(R()*(1+pow*.8));n=Math.min(n,5);
-  for(let i=0;i<n;i++)foes.push({c:R()<pow*.2-.1?'hiena':'szczur',k:.75+Math.min(.6,pow*.13)});if(pow>2.6&&R()<.22)foes.push({c:'fregata',k:.8});else if(pow>1.7&&R()<.25)foes[0].c='warg';
+  for(let i=0;i<n;i++)foes.push({c:pirate(R()<pow*.2-.1?2:1),k:.75+Math.min(.6,pow*.13)});if(pow>2.6&&R()<.22)foes.push({c:'fregata',k:.8});else if(pow>1.7&&R()<.25)foes[0].c=pirate(3);
   // za wyjętym spod prawa latają łowcy nagród: walka z nimi to obrona własna
   if(outlaw(S)&&R()<.6)return{kind:'lowcy',foes:foes.slice(0,3).map(x=>({...x,name:'Łowca nagród',hunt:1}))};return{kind:'piraci',foes}}
+export const thug=()=>pirate(1); // obstawa ściganego z listu
 export const foes=f=>f.ships.filter(s=>s.side===1&&s.hp>0);
 // walka trwa, gdy są wrogowie albo policja jest w drodze; samo zbieranie gazu, skał lub kontenerów to nie walka
 export const hot=f=>!!f&&(foes(f).length>0||!!(f.crime&&f.cops&&!f.cops.n));
@@ -52,12 +54,12 @@ const beam=(f,a,b,side)=>f.beams.push({a,b,side,t:side===7?.2:.09});
 // by: 1 to strzał gracza; x.my i x.oth zbierają obrażenia gracza i pozostałych
 function hurt(S,x,d,ks=1,kh=1,rak=0,by=1){if(x==='me'){const m=S.fight.me;m.ht=S.fight.t;m.hit=1;const s=Math.min(m.sh,d);m.sh-=s;d-=s;if(d>0){const A=maxArmor(S),g=plate(S),z=(rak?g.rak:g.las)||1,k=Math.min(S.armor*A,d*z);if(A)S.armor=Math.max(0,S.armor-k/A);if(S.armor<1e-6)S.armor=0;d-=k/z;if(d<1e-6)d=0;if(d>0){S.hull-=d/maxHull(S);if(R()<.35){const p=R()<.5?'naped':'kond';S[p]=Math.max(0,shape(S,p)-clamp(d/maxHull(S)*.7,.02,.08));S.fight.ev.push('part:'+p)}}S.fight.ev.push(d>0?'hull':'armor')}else S.fight.ev.push('shield');return}
   const s=Math.min(x.sh,d*ks);x.sh-=s;const h=(d-s/ks)*kh,k=by?'my':'oth';x[k]=(x[k]||0)+s+Math.min(h,Math.max(0,x.hp));x.hp-=h;x.ht=S.fight.t;if(!by&&x.boss)x.hp=Math.max(x.hp,1)} // ściganego z listu dobija tylko gracz
-export const bounty=(x,S)=>!wanted(x)?0:Math.round((S?ZONE[zoneOf(S.sys)].pay:1)*({osa:260,szczur:260,szerszen:850,hiena:850,warg:1700,fregata:4200,krazownik:16000}[x.c]||300)*x.k/10)*10;
+export const bounty=(x,S)=>!wanted(x)?0:Math.round((S?ZONE[zoneOf(S.sys)].pay:1)*([0,260,850,1700][lvl(x.c)]*(lvl(x.c)>1&&classes[x.c].kl!=='b'?.8:1)||{osa:260,szerszen:850,fregata:4200,krazownik:16000}[x.c]||300)*x.k/10)*10;
 function kill(S,x){const f=S.fight;f.booms.push({p:x.p,v:mul(x.v,.4),t:0,r:classes[x.c].size});f.ev.push('boom');if(x.side!==1)return;
   if(x.civ||x.cop){const d=crimeCost(S,x.cop?'hit':'kill');if(d){shift(S,d);f.ev.push('rep:'+d)}if(x.civ)for(let i=0,n=2+Math.floor(classes[x.c].size/5);i<n;i++)f.pods.push({p:add(x.p,mul(rdir(),18)),v:mul(rdir(),4+R()*5),g:goods[4+Math.floor(R()**1.3*9)].id,n:1+Math.floor(R()*4),q:qLook(rdir(),rdir())});return}
   // nagroda i ranga tylko wtedy, gdy co najmniej połowę obrażeń zadał gracz
   const mine=x.boss||(x.my||0)>=(x.oth||0);f.killed++;if(mine){S.kills++;if(x.c==='fregata'||x.c==='krazownik')S.done.big=1;const b=bounty(x,S);f.kr+=b;S.eco.kr+=b}else if(wanted(x)){f.lost=1;f.ev.push('notmine')};if(x.boss){const m=S.missions.find(m=>m.id===x.boss);if(m){m.dead=1;f.ev.push('boss')}}
-  const n=x.c==='osa'||x.c==='szczur'?(R()<.7?1:0):x.c==='szerszen'||x.c==='hiena'?2:x.c==='warg'?3:5;for(let i=0;i<n;i++)f.pods.push({p:add(x.p,mul(rdir(),18)),v:mul(rdir(),4+R()*5),g:goods[3+Math.floor(R()**1.5*10)].id,n:1+Math.floor(R()*3),q:qLook(rdir(),rdir())})}
+  const n=x.c==='osa'||lvl(x.c)===1?(R()<.7?1:0):x.c==='szerszen'||lvl(x.c)===2?2:lvl(x.c)===3?3:5;for(let i=0;i<n;i++)f.pods.push({p:add(x.p,mul(rdir(),18)),v:mul(rdir(),4+R()*5),g:goods[3+Math.floor(R()**1.5*10)].id,n:1+Math.floor(R()*3),q:qLook(rdir(),rdir())})}
 // trafienie w skałę: duża pęka na dwie lub trzy, z każdej wylatuje urobek; broń inna niż górnicza rozprasza jego większość
 function chip(S,x,d,w){const f=S.fight,W=WPN[w];x.hp-=d*(W.rock||1);x.ht=f.t;x.mined=(x.mined||0)+(W.rock?d*W.rock*(W.ore||1):d*.35)*oreK(S);x.tot=(x.tot||0)+d*(W.rock||1);if(x.hp>0||x.dead)return;x.dead=1;f.booms.push({p:x.p,v:x.v,t:0,r:x.r*.8});f.ev.push('crack');if(x.top)rockBroken(S,f.field);
   const eff=x.mined/x.tot,big=x.r>24,t=Math.min(x.r,46)**1.35*.075*eff*(big?.55:1);let n=Math.max(1,Math.round(t/2.2));for(let i=0;i<n;i++)f.pods.push({p:add(x.p,mul(rdir(),x.r*.5)),v:add(x.v,mul(rdir(),4+R()*7)),ore:t/n,vein:x.vein,n:Math.max(1,Math.round(t/n)),q:qLook(rdir(),rdir())});
@@ -116,7 +118,7 @@ export function step(S,dt,inp){const f=S.fight,m=f.me,k=cls(S);f.ev=f.ev||[];f.t
     x.q=qToward(x.q,qLook(dir,qRot(x.q,[0,1,0])),c.turn*.62*dt*(x.boss?1.2:1));const xf=fw(x.q),sp=x.st==='odwrot'?c.speed*1.05:x.st==='atak'?(D<900?c.speed*.55:c.speed*.8):c.speed*.85;x.v=mad(x.v,limit(mul(sub(mul(xf,sp),x.v),1.6),c.acc),dt);x.p=mad(x.p,x.v,dt);
     if(x.st!=='odwrot'&&x.cool<=0&&D<2200){const al=dot(xf,mul(to,1/D));if(big||al>.985){x.cool=(big?1.15:.62)*(.8+R()*.5);const tr=len(cross(sub(g.v,x.v),mul(to,1/D)))/140,sz=(g.me?k.size:classes[g.c].size)/14,ac=clamp(.62*sz**.4-D/5200-tr*.13,.06,.8);for(let i=0;i<(c.turret||1);i++){const hit=R()<ac,o=big?add(x.p,mul(rdir(),c.size*.5)):add(x.p,mul(xf,c.size*.7));
         beam(f,o,hit?add(g.p,mul(rdir(),4)):add(g.p,mul(rdir(),30+R()*60)),1+x.side);if(hit){const dm=6.6*c.guns*(x.c==='krazownik'?.95:x.c==='fregata'?1.15:1.2)*(.6+.4*x.k);if(g.me)hurt(S,'me',dm);else{hurt(S,g,dm*1.4,1,1,0,0);if(g.hp<=0)kill(S,g)}}}}}
-    if(x.side===1&&x.rc<=0&&(/^(szerszen|hiena|warg)$/.test(x.c)||big)&&D>500&&D<2600&&g.me){x.rc=14+R()*10;f.rk.push({p:x.p,v:mad(x.v,xf,80),t:0,to:'me',side:1,q:x.q});f.ev.push('warn')}}
+    if(x.side===1&&x.rc<=0&&(x.c==='szerszen'||lvl(x.c)>1||big)&&D>500&&D<2600&&g.me){x.rc=14+R()*10;f.rk.push({p:x.p,v:mad(x.v,xf,80),t:0,to:'me',side:1,q:x.q});f.ev.push('warn')}}
   // rakiety
   for(const r of f.rk){r.t+=dt;const tg=r.to==='me'?m:r.to,ok=r.to==='me'||r.to.hp>0,d=sub(tg.p,r.p),D=len(d);if(ok){const vs=mul(norm(add(d,mul(sub(tg.v,r.v),Math.min(2,D/520)*.6))),r.side?400:560);r.v=mad(r.v,limit(mul(sub(vs,r.v),3),r.side?150:300),dt)}r.p=mad(r.p,r.v,dt);r.q=qLook(norm(r.v),[0,1,0]);
     if(ok&&D<(r.to==='me'?k.size:classes[r.to.c].size)*.8+10){r.dead=1;f.booms.push({p:r.p,v:tg.v,t:0,r:9});f.ev.push('boom');if(r.to==='me')hurt(S,'me',34,1,1,1);else{hurt(S,r.to,WPN.rakiety.dmg);if(r.to.hp<=0)kill(S,r.to)}}else if(r.t>(r.side?9:12))r.dead=1}

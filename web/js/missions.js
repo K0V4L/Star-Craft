@@ -2,7 +2,7 @@
 import {allPlaces,systems,sysById,starDist} from './galaxy.js';
 import {goods,good,used,places,carries,brought} from './trade.js';
 import {reward,shift,repOf,signed} from './law.js';
-import {seatsFree,cls,classes,rangeEmpty} from './ships.js';
+import {PIR,seatsFree,cls,classes,rangeEmpty} from './ships.js';
 const DAY=86400,rnd=s=>()=>(s=(s*48271)%2147483647)/2147483647;
 const h=s=>{let x=7;for(const c of s)x=(x*131+c.charCodeAt(0))%2147483629;return x+1};
 export const RANK=[[0,'nowicjusz'],[3,'kurier'],[8,'solidny pilot'],[16,'zaufany pilot'],[30,'mistrz szlaków'],[50,'legenda galaktyki']],COMBAT=[[0,'niegroźny'],[2,'zadziorny'],[6,'groźny'],[15,'postrach piratów'],[35,'as']];
@@ -16,13 +16,13 @@ export function board(S,port,reach){if(!allPlaces[port])return[];const per=Math.
     else if(q<.47){m.k='pasazer';m.n=1+Math.floor(r()**1.6*11);m.who=pick(WHO);kr=base*(.55+m.n*.42)}
     else if(q<.7){m.k='ladunek';m.g=pick(goods.slice(0,13)).id;m.n=[4,8,12,18,30,60,110][Math.floor(r()**1.4*7)];kr=base*(.6+m.n*.055)+m.n*14}
     else if(q<.83){m.k='popyt';const w=goods.filter(g=>me.econ[g.id]>1.15),g=w.length?pick(w):pick(goods);m.g=g.id;m.n=Math.min(3+Math.floor(r()*14),Math.max(2,Math.ceil(7000/g.base)));m.to=port;m.end=Math.round(S.t+(12+r()*10)*DAY);kr=m.n*g.base*(me.econ[g.id]||1)*1.35+300}
-    else{m.k='gonczy';const lv=Math.min(3,Math.floor(r()*(1.4+dg*2)));m.lv=lv;m.boss=pick(BOSS);m.ship=['szczur','hiena','hiena','fregata'][lv];m.end=Math.round(S.t+(14+r()*8)*DAY);kr=[1300,3400,6200,14000][lv]*(.9+r()*.3)*(far?1.25:1)}
+    else{m.k='gonczy';const lv=Math.min(3,Math.floor(r()*(1.4+dg*2)));m.lv=lv;m.boss=pick(BOSS);m.ship=lv>2?'fregata':PIR[lv?1:0][h('statek/'+m.id)%3];m.end=Math.round(S.t+(14+r()*8)*DAY);kr=[1300,3400,6200,14000][lv]*(.9+r()*.3)*(far?1.25:1)}
     m.kr=Math.round(kr*pay*reward(S,me.sys,to.sys)/10)*10;if(!S.taken.includes(m.id)&&!S.missions.some(x=>x.id===m.id))out.push(m)}
   // zlecenia społeczne: prawie bez zapłaty, za to poprawiają reputację w tym układzie; są zawsze, także dla wyjętych spod prawa
   {const q=rnd(h('spol/'+port+per));q();const P=a=>a[Math.floor(q()*a.length)],dl=local.filter(p=>p.where!==me.where),L=dl.length?dl:local.length?local:near;if(L.length)for(let i=0;i<2;i++){const to=P(L),kd=q(),far=to.sys!==me.sys,m={id:port+':'+per+':s'+i,to:to.id,from:port,us:me.sys,end:Math.round(S.t+(far?14:8)*DAY)};
     if(i===0&&kd<.55){m.k='kurier';m.what=P(AID);m.up=12;m.kr=100}
     else if(i===0||kd<.35){m.k='ladunek';m.g=P(['zywnosc','woda','leki']);m.n=P([4,6,10]);m.up=18;m.kr=150}
-    else{const lv=dg>.5&&q()<.5?1:0;m.k='gonczy';m.lv=lv;m.boss=P(BOSS);m.ship=['szczur','hiena'][lv];m.up=25+lv*5;m.kr=300+lv*400;m.end+=8*DAY}
+    else{const lv=dg>.5&&q()<.5?1:0;m.k='gonczy';m.lv=lv;m.boss=P(BOSS);m.ship=PIR[lv][h('statek/'+m.id)%3];m.up=25+lv*5;m.kr=300+lv*400;m.end+=8*DAY}
     if(!S.taken.includes(m.id)&&!S.missions.some(x=>x.id===m.id))out.unshift(m)}}
   return out}
 const AID=['leki dla szpitala','krew dla rannych','filtry powietrza','części do respiratorów','szczepionki'];

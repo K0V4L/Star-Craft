@@ -623,6 +623,157 @@ def warg(): # piracki, największy: łeb z żarzącymi się oczami i kłami, kr�
   g.box((0,cy+2.6,9.9),(2,.4,2.4),DARK,.08);podstawa(g,(0,cy+2.8,9.9),1);g.box((0,cy+1.8,-3.1),(1.5,.5,1.7),DARK,.08) ;podstawa(g,(0,cy+2.05,-3.2),.95)
   mast(g,1,cy+2.5,7.9,3.4);g.box((1.75,cy+5.1,7.9),(1.5,.85,.07),PR,.02);mast(g,-1,cy+2.5,7.9,2,(255,160,60));lamp(g,(6.1,cy+2.1,3.3),PG,.3);lamp(g,(-6.1,cy+2.1,3.3),PG,.3)
   q=G();legs(q,((1.6,-9),(-1.6,-9),(3,8.4),(-3,8.4)),-1.0);return g,q
+PN=(64,70,98);PO=(156,98,58) # przemytnicy: nocny granat; piraccy górnicy: ruda i rdza
+def zeby(g,c,R,w,n,ax='x',col=(214,216,224),s=.34): # wieniec zębów na bębnie albo tarczy
+  x,y,z=c
+  for i in range(n):
+    t=i*math.tau/n
+    if ax=='x': g.box((x,y+math.sin(t)*R,z+math.cos(t)*R),(w,s,s),col if i%3 else YEL,.04,rot=M.Rotation(-t,4,'X'))
+    else: g.box((x+math.cos(t)*R,y+math.sin(t)*R,z),(s,s,w),col if i%3 else YEL,.04,rot=M.Rotation(t,4,'Z'))
+def sroka(): # piracki kurier, mały: trzy skrytki-bębny wokół rdzenia jak komory rewolweru, kabina w kapturze i jeden wielki silnik
+  g=Ship();cy=.7
+  g.loft([O8(-6.6,.7,.5,.25,0,cy-.1),O8(-5.8,1.35,1.0,.45,0,cy),O8(-3.4,1.6,1.3,.55,0,cy),O8(-3.0,1.2,1.0,.4,0,cy)],lambda k,i:PR if k==0 else DARK if k==2 else STEEL if i>4 else PR if i in(1,3) else PN)
+  canopy(g,[(-6.0,.7,cy+.8,cy+.95),(-5.2,1.0,cy+1.0,cy+1.8),(-4.2,1.0,cy+1.2,cy+2.0),(-3.4,.75,cy+1.2,cy+1.7)],c1=(232,120,72),c2=(120,44,36))
+  for x in(-1.25,1.25): g.box((x,cy+1.35,-4.3),(.28,.9,2.4),PN,.06)
+  g.box((0,cy+2.12,-3.9),(2.5,.2,1.6),PR,.05)
+  for x in(-.75,.75): lamp(g,(x,cy-.25,-6.65),PG,.3)
+  g.cyl((0,cy,.6),.95,.95,7.6,DARK,10,'z')
+  a=len(g.f)
+  g.cyl((0,cy+1.75,.3),1.12,1.12,5.0,PN,12,'z')
+  for z,c in((-2.3,PR),(-.7,STEEL),(1.0,STEEL),(2.8,PB)): g.cyl((0,cy+1.75,z),1.24,1.24,.34,c,12,'z')
+  g.cyl((0,cy+1.75,-2.55),.8,1.0,.3,DARK,12,'z');g.cyl((0,cy+1.75,-2.72),.3,.3,.12,STEEL,8,'z');g.box((0,cy+2.86,.2),(.8,.14,1.1),PRU,.03);g.box((0,cy+.9,.3),(.5,.6,4),STEEL,.05)
+  around(g,a,len(g.e),(120,240),cy)
+  lata(g,(2.3,cy-.35,.9),(.2,.9,1.1),PB);bar(g,(-1.3,cy+1.9,-2),(-2.0,cy-.2,-2),.1,PB);bar(g,(1.3,cy+1.9,2.4),(2.0,cy-.2,2.4),.1,PB)
+  g.cyl((0,cy,3.6),1.7,2.0,.8,DARK,12,'z');nacelle(g,(0,cy,5.4),1.75,4.2,PN,PR,PRU,intake=False,n=12)
+  for x in(-1.9,1.9): g.box((x*.85,cy+.7,4.4),(.7,.5,2.2),STEEL,.08)
+  podstawa(g,(0,cy+2.86,1.9),.7);podstawa(g,(-2.0,cy+.9,3.9),.6);podstawa(g,(2.0,cy+.9,3.9),.6)
+  mast(g,.75,cy+2.2,-3.3,1.5);kiel(g,(-.7,cy+2.2,-3.3),(-.2,.7,.5),.13)
+  q=G();legs(q,((0,-4.6),(1.7,3.2),(-1.7,3.2)),-1.0);return g,q
+def kuna(): # piracki kurier, średni: gruba płyta nad kabiną, skrzynie przypięte łańcuchami z obu stron kręgosłupa, trzy silniki w pionie
+  g=Ship();cy=.9
+  oct(g,cy,[(-10.2,1.6,.7,.35),(-9.2,2.5,1.3,.6),(-6.0,2.8,1.6,.7),(-5.4,2.1,1.3,.6)],lambda k,i:PB if k==0 else DARK if k==2 else STEEL if i>4 else PR if i in(1,3) else PN)
+  canopy(g,[(-9.4,1.5,cy+1.0,cy+1.15),(-8.4,1.9,cy+1.3,cy+2.3),(-7.0,1.9,cy+1.5,cy+2.5),(-5.8,1.5,cy+1.5,cy+2.1)],c1=(232,120,72),c2=(120,44,36))
+  g.loft([O8(-8.9,1.7,.18,.1,0,cy+2.75),O8(-7.6,2.3,.3,.14,0,cy+2.85),O8(-4.6,2.3,.34,.14,0,cy+2.6)],lambda k,i:PR if i in(1,3) else DARK if i>4 else PN)
+  for x in(-2.05,2.05): g.box((x,cy+2.0,-6.6),(.3,1.6,.5),STEEL,.05);g.box((x*1.32,cy+.2,-7.6),(.16,.7,1.9),PRU,.03)
+  for x in(-1.7,1.7): g.box((x,cy-.1,-9.75),(.8,.32,.3),PG,.04,.9)
+  oct(g,cy,[(-5.6,1.15,1.35,.45),(7.4,1.15,1.35,.45)],lambda k,i:DARK if i in(0,4) else PN)
+  for z in(-4.6,-.9,2.8,6.2): oct(g,cy,[(z-.3,1.45,1.65,.55),(z+.3,1.45,1.65,.55)],lambda k,i:PR)
+  # skrzynie: każda z innego napadu
+  for (x,y,z),d,c in(((2.75,cy+.75,-2.8),(2.3,2.0,3.1),PRU),((2.75,cy+.75,.95),(2.3,2.0,3.3),(74,118,112)),((-2.8,cy+.55,-2.7),(2.4,2.3,3.2),(74,118,112)),((-2.75,cy+.75,1.0),(2.3,2.0,3.2),PB),((2.4,cy-1.25,-.9),(1.7,1.5,5.4),PN),((-2.4,cy-1.4,.9),(1.7,1.4,3.6),PRU)): skrzynia(g,(x,y,z),d,c)
+  for z in(-2.8,1.0):
+    P=[(0,cy+1.8,z),(2.0,cy+2.05,z),(4.1,cy+1.4,z),(4.1,cy-.5,z),(3.0,cy-2.1,z)]
+    for s in(1,-1):
+      for p,r in zip(P,P[1:]): bar(g,(p[0]*s,p[1],p[2]),(r[0]*s,r[1],r[2]),.13,STEEL)
+  # napęd: trzy silniki jeden nad drugim i dwa boczne dopalacze
+  oct(g,cy,[(4.2,2.2,2.2,.9),(5.0,2.6,2.6,1),(7.6,2.6,2.6,1),(8.2,1.9,2.0,.8)],lambda k,i:DARK if k!=1 else STEEL if i>4 else PR if i in(1,3) else PN)
+  nacelle(g,(0,cy+2.3,8.4),1.2,4.4,PN,PR,PB,intake=False,n=10);nacelle(g,(0,cy,8.8),1.35,4.6,PRU,PR,PN,intake=False,n=10);nacelle(g,(0,cy-2.1,8.2),.95,3.8,PN,PB,PR,intake=False,n=10)
+  for s in(1,-1): nacelle(g,(s*3.3,cy+.4,6.4),1.0,4.8,PN,PR,PRU,n=8);lamp(g,(s*3.9,cy+1.6,-4.1),PG,.26)
+  lata(g,(2.62,cy+.9,6.3),(.14,1.0,1.3),PB) ;podstawa(g,(1.0,cy+3.2,-5.4),.8);podstawa(g,(-1.0,cy+3.2,-5.4),.8);podstawa(g,(1.2,cy+2.7,5.7),.85);podstawa(g,(-1.2,cy+2.7,5.7),.85)
+  g.box((0,cy+1.75,-.9),(1.1,.4,5.6),DARK,.08);grille(g,0,cy+1.97,-.9,.8,3.6,7);mast(g,.3,cy+2,2.7,2.6);g.box((.95,cy+4.05,2.7),(1.2,.7,.06),PR,.02)
+  q=G();legs(q,((0,-7.4),(2.6,5.2),(-2.6,5.2)),-1.0);return g,q
+def szakal(): # piracki kurier, największy: rozwarta głowa, pierścienie wokół kręgosłupa i sześć ładowni między nimi, korona silników
+  g=Ship();cy=2.0
+  oct(g,cy+.2,[(-13.4,1.5,.5,.25),(-12.0,2.5,1.0,.5),(-8.6,2.9,1.5,.7),(-7.8,2.2,1.3,.6)],lambda k,i:PB if k==0 else DARK if k==2 or i>4 else PR if i in(1,3) else PN)
+  oct(g,cy-1.7,[(-12.4,1.2,.35,.18),(-11.0,2.1,.6,.3),(-8.2,2.4,.9,.4)],lambda k,i:PB if k==0 else STEEL if i>4 else DARK if i in(1,2,3) else PN)
+  g.box((0,cy-.8,-8.6),(3.6,1.0,.6),PG,.05,.9)
+  for s in(1,-1):
+    g.box((s*1.7,cy+.75,-12.0),(1.2,.4,.5),PG,.05,.95,rot=M.Rotation(s*.3,4,'Z'))
+    for x,z in((.5,-12.9),(1.35,-12.3),(2.1,-11.3)): kiel(g,(s*x,cy-.55,z),(0,-.95,-.2),.22)
+    kiel(g,(s*2.2,cy+1.5,-8.8),(s*.5,2.4,1.0),.5)
+  canopy(g,[(-11.2,1.2,cy+1.2,cy+1.4),(-10.1,1.6,cy+1.5,cy+2.7),(-8.8,1.6,cy+1.7,cy+2.9),(-7.8,1.2,cy+1.6,cy+2.3)],c1=(232,120,72),c2=(120,44,36))
+  g.cyl((0,cy,.6),1.5,1.5,17,DARK,12,'z')
+  # dwa piętra po trzy ładownie-kapsuły
+  cols=(PN,PRU,(74,118,112))
+  for j,z in enumerate((-4.1,2.1)):
+    for i in range(3):
+      t=math.radians(90+i*120+(60 if j else 0));x,y=math.cos(t)*2.75,cy+math.sin(t)*2.75
+      g.cyl((x,y,z),1.5,1.5,4.2,cols[(i+j)%3],10,'z');g.cyl((x,y,z-2.3),1.1,1.5,.5,DARK,10,'z');g.cyl((x,y,z+2.3),1.5,1.1,.5,DARK,10,'z')
+      for d in(-1.3,1.3): g.cyl((x,y,z+d),1.62,1.62,.3,STEEL if d<0 else PB,10,'z')
+      g.box(((math.cos(t)*4.24),cy+math.sin(t)*4.24,z),(.9,.16,1.3),PR,.03,rot=M.Rotation(t-math.pi/2,4,'Z'))
+  for z in(-7.0,-1.0,5.1): # pierścienie
+    g.torus((0,cy,z),4.0,.36,PR if z<0 and z>-2 else PN,30,6)
+    for i in range(6): t=i*math.tau/6;bar(g,(math.cos(t)*1.4,cy+math.sin(t)*1.4,z),(math.cos(t)*3.9,cy+math.sin(t)*3.9,z),.2,STEEL,6)
+  for i in range(4): t=math.radians(45+i*90);kiel(g,(math.cos(t)*4.2,cy+math.sin(t)*4.2,-7.0),(math.cos(t)*.9,math.sin(t)*.9,-1.7),.28)
+  # korona pięciu silników
+  oct(g,cy,[(5.6,2.2,2.2,.9),(6.6,3.0,3.0,1.2),(9.0,3.0,3.0,1.2),(9.8,2.1,2.1,.9)],lambda k,i:DARK if k!=1 else STEEL if i>4 else PR if i in(1,3) else PN)
+  nacelle(g,(0,cy,10.4),1.7,4.2,PRU,PR,PN,intake=False,n=12);a=len(g.f);e=len(g.e);nacelle(g,(3.0,cy+1.7,9.2),1.25,5.6,PN,PR,PB,n=10);around(g,a,e,(119,180,299),cy)
+  for x,y,z,s in((0,cy+4.4,-1.0,1),(0,cy+3.2,7.8,1.1),(-3.6,cy+2.2,-1.0,.9),(3.6,cy+2.2,-1.0,.9),(-3.7,cy+1.9,5.1,.9),(3.7,cy+1.9,5.1,.9)): g.box((x,y-.25,z),(1.5*s,.7,1.5*s),DARK,.08);podstawa(g,(x,y,z),.95*s)
+  mast(g,1.4,cy+3,7,3.2);g.box((2.1,cy+5.5,7),(1.4,.8,.07),PR,.02);lata(g,(2.92,cy+.4,-9.6),(.2,1.1,1.6),PB)
+  q=G();legs(q,((1.6,-9.4),(-1.6,-9.4),(2.6,7.6),(-2.6,7.6)),-.6);return g,q
+def kornik(): # piracki górnik, mały: stożkowy świder zamiast dzioba, okrągły pancerny grzbiet i kabina za kratą
+  g=Ship();cy=.45
+  # świder: coraz węższe pierścienie z zębami po spirali
+  R=[(1.75,-3.7),(1.55,-4.4),(1.25,-5.1),(.92,-5.8),(.58,-6.5)]
+  for i,(r,z) in enumerate(R): g.cyl((0,cy,z),r*.8,r,.72,(STEEL,DARK)[i%2],14,'z')
+  kiel(g,(0,cy,-6.8),(0,0,-1.3),.42,(214,216,224))
+  for i in range(34): t=i*.62;u=i/33;r=1.8-1.3*u;z=-3.6-3.1*u;g.box((math.cos(t)*r,cy+math.sin(t)*r,z),(.42,.26,.34),YEL if i%4==0 else (214,216,224),.04,rot=M.Rotation(t,4,'Z'))
+  g.cyl((0,cy,-3.1),2.05,1.95,.6,PR,14,'z');g.cyl((0,cy,-2.75),1.7,1.7,.4,BLACK,14,'z')
+  g.loft([O8(-2.6,1.7,1.35,.6,0,cy),O8(-2.0,2.15,1.65,.8,0,cy),O8(2.8,2.25,1.75,.85,0,cy),O8(3.6,1.6,1.3,.6,0,cy)],lambda k,i:DARK if k!=1 else STEEL if i>4 else PR if i in(1,3) else PO)
+  # pancerz grzbietu w trzech płytach
+  for z,w,c in((.2,2.0,PO),(1.55,2.05,PH),(2.8,1.9,PO)): g.loft([O8(z-.62,w*.96,.34,.3,0,cy+1.75),O8(z+.62,w,.46,.36,0,cy+1.85)],lambda k,i,c=c:DARK if i>4 else c)
+  canopy(g,[(-2.4,.85,cy+1.5,cy+1.7),(-1.7,1.1,cy+1.6,cy+2.6),(-.9,1.1,cy+1.65,cy+2.75),(-.35,.9,cy+1.65,cy+2.4)],c1=(232,120,72),c2=(120,44,36))
+  a=len(g.f)
+  for z in(-1.4,.5,2.3): bar(g,(2.1,cy-.2,z),(3.1,cy-.5,z-.3),.2,STEEL);bar(g,(3.1,cy-.5,z-.3),(3.0,cy-1.9,z-.9),.16,PH);kiel(g,(3.0,cy-1.8,z-.9),(-.1,-.7,-.5),.16,STEEL)
+  g.cyl((2.35,cy+.9,1.4),.6,.6,2.8,PH,10,'z');g.cyl((2.35,cy+.9,-.05),.42,.6,.3,PR,10,'z');lamp(g,(1.75,cy+1.55,-2.3),(255,214,140),.3);g.mirror(a)
+  lata(g,(2.3,cy-.4,-1.0),(.16,.9,1.0),PB);nacelle(g,(-.55,cy+.35,4.6),1.3,3.6,PO,PR,PH,intake=False,n=10);nacelle(g,(1.35,cy-.2,4.2),.8,3.0,PH,PB,PO,intake=False,n=8)
+  podstawa(g,(-1.45,cy+2.3,.9),.55);podstawa(g,(1.45,cy+2.3,.9),.55);podstawa(g,(0,cy+2.3,2.8),.6);mast(g,.8,cy+2.3,2.9,1.5)
+  q=G();legs(q,((0,-2),(1.5,2.6),(-1.5,2.6)),-1.0);return g,q
+def borsuk(): # piracki górnik, średni: dwie wielkie tarcze tnące na ramionach, krępy kadłub i klatka z urobkiem
+  g=Ship();cy=.6
+  oct(g,cy,[(-5.4,1.5,1.0,.5),(-4.4,2.3,1.6,.75),(-.6,2.5,1.8,.8),(0,2.0,1.4,.65)],lambda k,i:PR if k==0 else DARK if k==2 else STEEL if i>4 else PB if i==2 else PO)
+  canopy(g,[(-4.6,1.1,cy+1.2,cy+1.4),(-3.7,1.4,cy+1.55,cy+2.6),(-2.2,1.4,cy+1.75,cy+2.85),(-1.0,1.1,cy+1.75,cy+2.4)],c1=(232,120,72),c2=(120,44,36))
+  for x in(-.85,.85): lamp(g,(x,cy+.2,-5.5),PG,.36)
+  for x in(-.9,-.3,.3,.9): kiel(g,(x,cy-.7,-5.2),(x*.1,-.35,-1.2),.18)
+  # klatka z urobkiem
+  g.box((0,cy-.9,3.4),(4.4,.9,6.6),PH,.14);g.box((0,cy+.4,3.3),(3.7,2.0,5.6),BLACK,.1)
+  for i in range(22): r=random.uniform(.7,1.3);g.box((random.uniform(-1.4,1.4),cy+1.45+random.uniform(-.2,.4),3.3+random.uniform(-2.3,2.3)),(r,r*.8,r),((140,96,78),(232,150,78),(120,170,190),(140,96,78))[i%4],.12,rot=M.Rotation(i,4,'Y'))
+  for z in(.5,2.4,4.3,6.2):
+    for s in(1,-1): bar(g,(s*2.05,cy-.6,z),(s*2.15,cy+1.9,z),.15,PR);bar(g,(s*2.15,cy+1.9,z),(0,cy+2.5,z),.15,PR)
+  for s in(1,-1): bar(g,(s*2.15,cy+1.9,.4),(s*2.15,cy+1.9,6.3),.15,PB);bar(g,(s*2.1,cy+.6,.4),(s*2.1,cy+.6,6.3),.12,STEEL)
+  bar(g,(0,cy+2.5,.4),(0,cy+2.5,6.3),.17,PB)
+  a=len(g.f);e=len(g.e)
+  # ramię i tarcza
+  g.cyl((3.0,cy+.2,-1.6),.95,.95,1.3,PH,12,'x');bar(g,(3.7,cy+.2,-1.6),(3.9,cy-.1,-6.4),.42,PO,8);bar(g,(3.6,cy+1.0,-2),(3.8,cy+.6,-5.4),.15,STEEL)
+  g.cyl((4.35,cy-.1,-6.9),2.05,2.05,.3,STEEL,20,'x');g.cyl((4.35,cy-.1,-6.9),1.25,1.25,.5,PR,14,'x');g.cyl((4.35,cy-.1,-6.9),.5,.5,.8,DARK,10,'x');zeby(g,(4.35,cy-.1,-6.9),2.1,.34,16,s=.42)
+  g.loft([O8(-6.9,.35,.2,.1,4.35,cy+2.35),O8(-5.2,.45,.24,.1,4.35,cy+2.05)],lambda k,i:PR);bar(g,(4.0,cy+.3,-5.2),(4.35,cy+2.0,-5.6),.14,STEEL)
+  sponson(g,3.3,cy+.2,1.9,.95,1.15,5.6,.4,PO,PR);nacelle(g,(3.3,cy+.4,6.2),1.15,4.6,PO,PR,PH,n=10);podstawa(g,(3.3,cy+1.42,.6),.8);lamp(g,(4.2,cy+1.2,-.4),(255,214,140),.3);g.mirror(a)
+  for x,y,zz,s in list(g.e[e:]): g.flame(-x,y,zz,s)
+  lata(g,(-4.3,cy+.3,2.6),(.16,1.3,1.6),PB);lata(g,(4.3,cy+.1,3.2),(.16,1.2,1.3),PH)
+  oct(g,cy,[(6.6,1.8,1.4,.6),(7.6,1.5,1.2,.5)],lambda k,i:DARK);exhaust(g,(0,cy+.1,8.0),1.15,1.6,12)
+  g.box((0,cy+2.55,5.4),(1.8,.3,1.7),DARK,.08);podstawa(g,(0,cy+2.7,5.4),.8);g.box((0,cy+2.2,-.3),(1.6,.6,1.4),DARK,.08);podstawa(g,(0,cy+2.5,-.3),.8)
+  mast(g,1.3,cy+1.8,-.5,2.2);g.box((1.85,cy+3.6,-.5),(1.0,.6,.06),PR,.02)
+  q=G();legs(q,((0,-3.2),(2.4,5),(-2.4,5)),-1.0);return g,q
+def dzik(): # piracki górnik, największy: kwadratowa paszcza kruszarki z walcami i kłami, żar pieca w gardle, trzy silosy na grzbiecie
+  g=Ship();cy=2.0
+  # rama paszczy
+  for y,h in((cy+3.0,1.2),(cy-2.6,1.2)): g.loft([O8(-14.2,3.6,h*.42,.3,0,y),O8(-13.0,4.4,h*.6,.4,0,y),O8(-7.4,4.4,h*.7,.45,0,y)],lambda k,i:PR if k==0 else STEEL if i>4 else PO)
+  for s in(1,-1):
+    g.loft([O8(-13.6,.5,2.4,.3,s*3.9,cy+.2),O8(-12.4,.75,3.0,.4,s*3.9,cy+.2),O8(-7.4,.85,3.2,.4,s*3.9,cy+.2)],lambda k,i:PR if k==0 else PO)
+    for z in(-11.6,-9.6): g.box((s*4.75,cy+.2,z),(.3,5.2,.6),PH,.06)
+    kiel(g,(s*4.2,cy-2.4,-13.2),(s*.5,1.0,-3.4),.62);kiel(g,(s*4.0,cy-1.4,-13.6),(s*.3,1.5,-2.0),.4)
+    g.box((s*2.3,cy+3.3,-14.0),(1.5,.5,.5),PG,.05,.95,rot=M.Rotation(s*.25,4,'Z'))
+  g.box((0,cy+.2,-7.6),(7,5,.6),DARK,.05);g.box((0,cy+.2,-8.0),(4.6,3,.3),(255,120,50),.05,.95)
+  for y,c in((cy+1.75,PH),(cy-1.35,PH)): # walce kruszące
+    g.cyl((0,y,-11.4),.95,.95,6.4,c,12,'x')
+    for j in range(6): zeby(g,(-2.7+j*1.08,y,-11.4),1.1,.4,8,s=.44)
+  # kadłub, piec i silosy
+  oct(g,cy,[(-7.6,3.6,3.2,1.2),(-6.8,4.1,3.6,1.4),(-3.6,4.1,3.6,1.4),(-3.0,3.0,2.8,1)],lambda k,i:DARK if k!=1 else STEEL if i>4 else PR if i in(1,3) else PO)
+  canopy(g,[(-7.4,1.6,cy+3.6,cy+3.9),(-6.3,2.1,cy+3.7,cy+5.3),(-4.8,2.1,cy+3.7,cy+5.5),(-3.7,1.6,cy+3.6,cy+4.7)],c1=(232,120,72),c2=(120,44,36))
+  oct(g,cy-.6,[(-3.2,2.6,2.2,.8),(8.6,2.6,2.2,.8)],lambda k,i:PH if i in(0,4) else DARK)
+  for z,c,t in((-.7,PO,(232,150,78)),(3.4,PRU,(120,170,190)),(7.4,PO,(140,96,78))):
+    g.cyl((0,cy+1.6,z),1.85,1.85,6.6,c,14,'x')
+    for x in(-3.35,-1.2,1.2,3.35): g.cyl((x,cy+1.6,z),2.0,2.0,.36,PR if abs(x)>3 else STEEL,14,'x')
+    for s in(1,-1): g.cyl((s*3.6,cy+1.6,z),1.3,1.5,.3,DARK,14,'x');g.cyl((s*3.78,cy+1.6,z),.8,.8,.14,t,10,'x',.35)
+    g.box((0,cy+3.45,z),(2.2,.4,1.5),DARK,.08);g.box((0,cy+3.68,z),(1.6,.16,1.0),t,.05)
+  a=len(g.f);e=len(g.e);sponson(g,4.0,cy-1.5,2.0,1.1,1.25,9.6,.45,PO,PR);bar(g,(4.0,cy-.3,-1.6),(3.3,cy+1.2,-3.4),.3,PB);bar(g,(4.0,cy-1.2,-3),(4.2,cy-1,-7),.4,STEEL)
+  nacelle(g,(3.6,cy-.9,10.6),1.7,6.0,PO,PR,PH,n=12);g.box((2.4,cy-.6,9.4),(1.8,2.2,2.6),STEEL,.14);lamp(g,(4.6,cy+3.7,-8),PG,.36);g.mirror(a)
+  for x,y,zz,s in list(g.e[e:]): g.flame(-x,y,zz,s)
+  oct(g,cy+.6,[(8.6,2.4,2.4,.9),(9.4,2.8,2.8,1),(11.2,2.8,2.8,1),(12,2,2,.8)],lambda k,i:DARK if k!=1 else PR if i in(1,3) else PO);nacelle(g,(0,cy+.8,12.4),1.9,4.4,PH,PR,PO,intake=False,n=12)
+  lata(g,(-5.15,cy-1.4,3),(.16,1.6,1.9),PB);lata(g,(5.15,cy-1.6,.6),(.16,1.4,1.6),PH);lata(g,(-2.2,cy+3.72,-10),(1.7,.14,1.9),PB)
+  for x,z in((-3.3,-9.6),(3.3,-9.6)): podstawa(g,(x,cy+3.85,z),1.15)
+  for x in(-2.4,2.4): g.box((x,cy+3.45,1.35),(1.6,.6,1.7),DARK,.08);podstawa(g,(x,cy+3.75,1.35),1.05);g.box((x,cy+3.45,5.4),(1.6,.6,1.7),DARK,.08);podstawa(g,(x,cy+3.75,5.4),1.05)
+  mast(g,1.4,cy+3.3,10.2,3.6);g.box((2.2,cy+6,10.2),(1.6,.9,.07),PR,.02);mast(g,-1.4,cy+3.3,10.2,2.2,(255,160,60))
+  q=G();legs(q,((2.6,-10),(-2.6,-10),(3.2,7),(-3.2,7)),-.6);return g,q
 def w_gornik(): # krótki, gruby laser górniczy z reflektorem
   g=G();podstawka(g);g.box((0,.16,-.4),(1.3,1.1,1.5),YEL,.16);g.box((0,.76,-.4),(.9,.14,1.1),DARK,.02)
   g.cyl((0,.16,-1.5),.5,.42,1,STEEL,10,'z');g.cyl((0,.16,-2.2),.72,.44,.5,K2,12,'z');g.cyl((0,.16,-2.5),.8,.72,.2,(214,216,224),12,'z');g.cyl((0,.16,-2.56),.6,.6,.1,(255,170,70),12,'z',1)
@@ -688,9 +839,9 @@ def zloze(): # oznakowane złoże: maszt z lampą, tyczki, odwierty i hałdy; st
   g.box((-62,1.8,-6),(7,3.6,4.4),(188,92,52),.25);g.box((-62,3.8,-6),(5.4,.5,3.4),STEEL,.05);g.box((-62,1.9,-3.7),(1.6,2.4,.2),DARK);g.box((-60.2,2.3,-3.75),(1,.9,.16),WIN,0,.8);mast(g,-64.4,3.6,-7,5)
   return g,None
 # warstwy lakieru: kadłub, akcent, dodatki. Pierwszy kolor listy to kolor fabryczny; te same wartości trafiają do gry
-PAINT={'osa':([(232,178,48)],[(58,54,66)],[STEEL]),'krogulec':([HULL],[RED],[AQUA,MID]),'jaskolka':([WHITE,HULL],[RED],[(86,148,186)]),'szerszen':([LIME],[PINK,OR2],[AQUA]),'wol':([SAND,(140,112,78)],[(200,84,48),OR2],[TEAL]),'tabor':([(178,182,176)],[YEL],[(88,116,126)]),'gzik':([(236,146,52)],[(62,66,82)],[(92,150,168)]),'wedrowiec':([(226,224,214)],[(238,176,60),OR2],[(70,92,150)]),'bizon':([(150,64,58)],[(206,196,172)],[(66,132,132),YEL]),'kret':([(228,164,44)],[(188,92,52),OR2],[(60,60,72)]),'szczur':([PH],[PR],[PRU,PB]),'hiena':([PH],[PR],[PRU,PB]),'warg':([PH],[PR],[PRU,PB]),'nornik':([(86,150,122)],[(232,178,64),OR2],[(58,62,72)]),'rosomak':([(104,96,156)],[(226,120,44),OR2],[(168,172,184)]),'walen':([(70,104,124)],[(226,140,44),OR2],[(214,204,180)]),
+PAINT={'osa':([(232,178,48)],[(58,54,66)],[STEEL]),'krogulec':([HULL],[RED],[AQUA,MID]),'jaskolka':([WHITE,HULL],[RED],[(86,148,186)]),'szerszen':([LIME],[PINK,OR2],[AQUA]),'wol':([SAND,(140,112,78)],[(200,84,48),OR2],[TEAL]),'tabor':([(178,182,176)],[YEL],[(88,116,126)]),'gzik':([(236,146,52)],[(62,66,82)],[(92,150,168)]),'wedrowiec':([(226,224,214)],[(238,176,60),OR2],[(70,92,150)]),'bizon':([(150,64,58)],[(206,196,172)],[(66,132,132),YEL]),'kret':([(228,164,44)],[(188,92,52),OR2],[(60,60,72)]),'szczur':([PH],[PR],[PRU,PB]),'hiena':([PH],[PR],[PRU,PB]),'warg':([PH],[PR],[PRU,PB]),**{k:([PN],[PR],[PRU,PB]) for k in('sroka','kuna','szakal')},**{k:([PO],[PR],[PH,PB]) for k in('kornik','borsuk','dzik')},'nornik':([(86,150,122)],[(232,178,64),OR2],[(58,62,72)]),'rosomak':([(104,96,156)],[(226,120,44),OR2],[(168,172,184)]),'walen':([(70,104,124)],[(226,140,44),OR2],[(214,204,180)]),
  'fregata':([(140,150,168)],[RED],[NAVY,STEEL]),'krazownik':([(164,160,156)],[(150,52,44)],[(92,92,108),STEEL])}
-ALL=(('osa',osa,6),('krogulec',krogulec,8),('jaskolka',jaskolka,8),('szerszen',szerszen,8),('wol',wol,9),('tabor',tabor,14),('gzik',gzik,6),('wedrowiec',wedrowiec,9),('bizon',bizon,11),('kret',kret,7),('walen',walen,11),('nornik',nornik,6),('rosomak',rosomak,8),('szczur',szczur,6),('hiena',hiena,8),('warg',warg,10),('w_gornik',w_gornik,2),('w_gornik2',w_gornik2,2),('w_gornik3',w_gornik3,2),('skala',skala,.5),('skala_m',skala_m,.5),('skala_l',skala_l,.5),('bryla',bryla,1),('wiertlo',wiertlo,1),('swider',swider,1),('zloze',zloze,6),('fregata',fregata,20),('krazownik',krazownik,55),('kontener',kontener,3),('rakieta',rakieta,1),('w_laser',w_laser,2),('w_laser2',w_laser2,2),('w_laser3',w_laser3,2),('w_plazma',w_plazma,2),('w_dzialko',w_dzialko,2),('w_rakiety',w_rakiety,2),('w_jon',w_jon,2),('odlamek',odlamek,1))
+ALL=(('osa',osa,6),('krogulec',krogulec,8),('jaskolka',jaskolka,8),('szerszen',szerszen,8),('wol',wol,9),('tabor',tabor,14),('gzik',gzik,6),('wedrowiec',wedrowiec,9),('bizon',bizon,11),('kret',kret,7),('walen',walen,11),('nornik',nornik,6),('rosomak',rosomak,8),('szczur',szczur,6),('hiena',hiena,8),('warg',warg,10),('sroka',sroka,7),('kuna',kuna,9),('szakal',szakal,11),('kornik',kornik,6),('borsuk',borsuk,8),('dzik',dzik,12),('w_gornik',w_gornik,2),('w_gornik2',w_gornik2,2),('w_gornik3',w_gornik3,2),('skala',skala,.5),('skala_m',skala_m,.5),('skala_l',skala_l,.5),('bryla',bryla,1),('wiertlo',wiertlo,1),('swider',swider,1),('zloze',zloze,6),('fregata',fregata,20),('krazownik',krazownik,55),('kontener',kontener,3),('rakieta',rakieta,1),('w_laser',w_laser,2),('w_laser2',w_laser2,2),('w_laser3',w_laser3,2),('w_plazma',w_plazma,2),('w_dzialko',w_dzialko,2),('w_rakiety',w_rakiety,2),('w_jon',w_jon,2),('odlamek',odlamek,1))
 def one(a):
   n,f,ao=a;random.seed(21);g,q=f();o={n:g.out(ao,24,paint=PAINT.get(n,()))}
   if n in PAINT: o[n]['e']=g.e;o[n]['p']=[l[0] for l in PAINT[n]]
