@@ -240,3 +240,12 @@ b.zHS,#tgt b.zHS{color:#4fe070}b.zLS,#tgt b.zLS{color:#6aa6ff}b.zNS,#tgt b.zNS{c
 .strip small{display:block;font-size:var(--tf);line-height:1;color:#ff9a80}
 #tHangar .ac button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;margin:0;width:auto}.kls{grid-template-columns:repeat(3,1fr)}
 @media(max-width:600px){#tHangar .ac{width:100%}#tHangar .crg .ac{display:grid;grid-template-columns:1fr 1fr}#tHangar .ac button{flex:1 1 auto}}
+
+/* wyszukiwarka w stoczni: pole nad oknem, wyniki rozwijają się na wierzchu */
+.yard #tYard:not([hidden]){display:flex;flex-direction:column;gap:8px}.yard .yd{flex:1;min-height:0;height:auto}.ydF{display:grid;grid-template-columns:auto minmax(0,620px);gap:10px;align-items:center;justify-content:start}.ydF .sure{background:#ffd23e;color:#1a1204;text-shadow:none}.ydF label{font-size:var(--tf);color:var(--sun)}.ydF .fi{position:relative}.ydF input{width:100%;box-sizing:border-box;font:400 var(--tf)/1 var(--ts),"Trebuchet MS",sans-serif;color:var(--ink);background:#03040c;border:0;box-shadow:inset 0 0 0 2px #4a80c0;padding:9px 44px 9px 10px}.ydF input::placeholder{color:#8a9ac0}.ydF input:focus-visible{outline:2px solid var(--mint)}
+.ydF .x{position:absolute;right:0;top:0;width:40px;height:100%;min-height:0;padding:0;font-family:var(--hs),sans-serif;font-size:var(--hf)}.ydF .x[hidden],.ydF .hits[hidden]{display:none}.ydF .hits{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:6;max-height:min(62vh,640px);overflow:auto;scrollbar-width:thin;background:#050818;box-shadow:0 0 0 2px #4a80c0,0 12px 30px #000c;padding:8px}.ydF .hits .cap2{margin:0 0 6px}
+@media(max-width:600px){.ydF{grid-template-columns:minmax(0,1fr);gap:4px}.ydF input{min-height:44px}.ydF .x{width:46px}}
+
+/* oferty: wybrana i pozostałe z tego samego układu docelowego */
+#tJobs li.job{cursor:pointer}#tJobs .jt{display:block;width:100%;min-height:0;padding:2px 0;background:none;box-shadow:none;text-align:left;color:var(--ink);font-size:var(--tf);line-height:1.1}#tJobs .jt:focus-visible{outline:2px solid var(--mint)}#tJobs li em{display:block;font-style:normal;font-size:var(--tf);line-height:1.15;color:var(--mint)}
+#tJobs li.pick,#tJobs li.pick:hover{background:#24508c;box-shadow:inset 6px 0 0 var(--sun);padding-left:18px}#tJobs li.pick em{color:var(--sun)}#tJobs li.pick span{color:#d3def5}#tJobs li.like,#tJobs li.like:hover{background:#143a4a;box-shadow:inset 6px 0 0 var(--mint);padding-left:18px}

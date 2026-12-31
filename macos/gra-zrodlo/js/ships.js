@@ -206,7 +206,9 @@ export function setGun(S,i,w){const o=S.guns[i]||null;if(!(i in S.guns)||o===w||
   S.eco.kr-=c;S.spent=(S.spent||0)+(w?WPN[w].price:0)-(o?WPN[o].price:0);S.guns=S.guns.map((g,j)=>j===i?w:g);if(w&&w!==o)forget(S,w);if(o&&WPN[o].ammo){const x=ammo(S,o)-ammoCap(S,o);if(x>0){S.eco.kr+=x*WPN[o].cost*.5;setAmmo(S,o,ammoCap(S,o))}}
   if(w&&WPN[w].ammo)setAmmo(S,w,Math.min(ammoCap(S,w),ammo(S,w)+WPN[w].ammo));S.gun=active(S);apply(S);return''}
 export const ammoLot=(S,w)=>Math.min(ammoCap(S,w)-ammo(S,w),w==='rakiety'?1:Math.min(120,Math.floor(S.eco.kr/WPN[w].cost)||1));
-export function buyAmmo(S,w){const n=ammoLot(S,w),c=n*WPN[w].cost;if(n<=0||S.eco.kr<c)return false;S.eco.kr-=c;setAmmo(S,w,ammo(S,w)+n);return true}
+// all: od razu do pełna, a gdy brakuje pieniędzy, tyle, na ile wystarczy
+export const ammoFill=(S,w)=>Math.min(ammoCap(S,w)-ammo(S,w),Math.floor(S.eco.kr/WPN[w].cost));
+export function buyAmmo(S,w,all){const n=all?ammoFill(S,w):ammoLot(S,w),c=n*WPN[w].cost;if(n<=0||S.eco.kr<c)return false;S.eco.kr-=c;setAmmo(S,w,ammo(S,w)+n);return true}
 // kolejność taka sama w art/fleet.py; nowe statki tylko na końcu, bo od kolejności zależy losowa oferta stoczni
 export const forSale=['gzik','krogulec','jaskolka','wol','bizon','tabor','wedrowiec','osa','rosomak','szerszen','nornik','kret','walen','szczur','hiena','warg','sroka','kuna','szakal','kornik','borsuk','dzik'];
 // statki pirackie sprzedają tylko porty w układach bez policji (NS)
