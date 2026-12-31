@@ -79,7 +79,7 @@ class G:
             r=bvh.ray_cast(o,(t*x+u*y+n*z),ao_d);tw+=z
             if r[0] is not None: h+=z*(1-r[3]/ao_d)
           ao=1-h/tw
-        k=lo+(1-lo)*ao
+        k=lo+(1-lo)*round(ao*16)/16 # mniej odcieni cienia: ten sam wygląd w palecie, mniejszy plik
         buf+=struct.pack('<hhhxxbbbBBBBB',*(round(x/sc) for x in p),*(round(x*127) for x in n),slot.get(tuple(round(x) for x in c),0),*(int(min(255,x*k)) for x in c),int(g*255))
     print(len(T),'trójkątów');return{'s':sc,'n':len(T)*3,'d':base64.b64encode(gzip.compress(bytes(buf),9,mtime=0)).decode()}
 
