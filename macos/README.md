@@ -13,7 +13,7 @@ Zapis gry leży w `~/Library/Application Support/Storm Craft/zapis.json`.
 Nowa wersja gry: podmień `js`, `data`, `index.html` i `style.css` w `gra-zrodlo/` na te z folderu `web`, potem zbuduj. Na próbę: `GRA=../web CEL=folder bash zbuduj.sh`. Gdy różnica dla Maca nie pasuje do nowej gry, budowa staje i trzeba poprawić `zmiany_mac.py`.
 
 ## Pliki
-- `gra-zrodlo/`: gra, z której zbudowano tę wersję (31.12.2026, 18:36 UTC).
+- `gra-zrodlo/`: gra, z której zbudowano tę wersję (31.12.2026, 19:35 UTC).
 - `zmiany_mac.py`: różnice dla Maca, czyli rozmiar okrągłych ikon i siatek.
 - `zrodla/main.swift`: okno, menu, pliki gry pod `stormcraft://gra/`, zapis i tryb testowy (`--test FOLDER --cicho --czesc N`, folder musi istnieć).
 - `zrodla/most.js`: przenosi zapis z localStorage do pliku i zapisuje przy zamykaniu.
