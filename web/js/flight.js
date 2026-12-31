@@ -207,7 +207,7 @@ function contact(S){const F=byId[S.F];
   S.trips++;const p=F.ports.find(p=>len(sub(p.dir,d))*F.R<900);S.at=p&&!p.mine?p.id:null;S.site=p&&p.mine?p.id:null;S.drill=false;S.event={k:'land',id:S.at,site:S.site,vz:-vz};pin(S)}
 
 function spring(S){const A=S.ap.amb,id=S.ap.id,b=A.boss&&S.missions.find(m=>m.id===A.boss);let sp;
-  if(b){sp={kind:'gonczy',foes:[{c:b.ship,k:[1,.9,1.25,1][b.lv],name:b.boss,boss:b.id},...Array(b.lv).fill({c:'szczur',k:.8})]}}else sp=Fight.ambush(S,current.sys.danger,A.hot);if(S.plan)S.plan[b?'boss':'amb']=null;
+  if(b){sp={kind:'gonczy',foes:[{c:b.ship,k:[1,.9,1.25,1][b.lv],name:b.boss,boss:b.id},...Array.from({length:b.lv},()=>({c:Fight.thug(),k:.8}))]}}else sp=Fight.ambush(S,current.sys.danger,A.hot);if(S.plan)S.plan[b?'boss':'amb']=null;
   S.ap=null;S.set=0;S.ctl='newton';Fight.start(S,{...sp,near:A.near,ap:id});S.event={k:'fight',n:sp.foes.length,boss:b?b.boss:null,hunt:sp.kind==='lowcy',help:!!S.fight.cops}}
 function fightFrame(S,real,inp){if(S.warp>1)S.warp=1;S.eff=S.warp;if(!S.warp){return}
   const k=1-Math.exp(-real*7),T=cls(S).turn*Math.sqrt(agility(S)),f=S.fight;

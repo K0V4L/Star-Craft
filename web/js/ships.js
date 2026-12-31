@@ -211,6 +211,8 @@ export function buyAmmo(S,w){const n=ammoLot(S,w),c=n*WPN[w].cost;if(n<=0||S.eco
 export const forSale=['gzik','krogulec','jaskolka','wol','bizon','tabor','wedrowiec','osa','rosomak','szerszen','nornik','kret','walen','szczur','hiena','warg','sroka','kuna','szakal','kornik','borsuk','dzik'];
 // statki pirackie sprzedają tylko porty w układach bez policji (NS)
 export const black=k=>!!classes[k].pir;
+// statki piratów według poziomu; życzenie użytkownika 2026-12-31: latają każdym statkiem pirackim (bojowy, przemytniczy, górniczy)
+export const PIR=[['szczur','sroka','kornik'],['hiena','kuna','borsuk'],['warg','szakal','dzik']];
 // zasada użytkownika 2026-12-27: cyborg i android (nop) nie wsiądą do statku pirackiego
 export const NOPIR='Cyborg i android nie mogą latać statkami pirackimi.',banned=(S,k=S.ship)=>black(k)&&!!race(S).nop;
 // Oferta stoczni: losowa dla każdego portu, wymieniana co 12 dni. W małych bazach bywa jeden statek, w stoczniach i dużych portach więcej.
