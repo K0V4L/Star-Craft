@@ -1,0 +1,21 @@
+STORM CRAFT: źródła i licencje
+
+three.js 0.160.0, licencja MIT, Copyright 2010-2023 three.js authors
+  Dołączone w folderze three. Pełny tekst: three/LICENSE-three.txt
+
+Jasne gwiazdy nieba (tablica SKY w js/realdata.js)
+  Na podstawie HYG Database 4.1, David Nash (astronexus), https://www.astronexus.com/hyg
+  Licencja CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+  Zmiany: wybrano jasne gwiazdy, przeliczono położenia na układ ekliptyczny i lata
+  świetlne, zaokrąglono liczby. Ta tablica jest udostępniona na tej samej licencji.
+
+Planety innych gwiazd (js/galaxy.js)
+  Open Exoplanet Catalogue, licencja MIT, https://www.openexoplanetcatalogue.com/
+  Listy najbliższych gwiazd i planet w Wikipedii (dane faktograficzne)
+
+Orbity planet Słońca: NASA JPL
+Zarys lądów Ziemi: Natural Earth, domena publiczna, https://www.naturalearthdata.com/
+
+Portrety pilotów powstały w PixelLab (generator obrazów AI), https://www.pixellab.ai/
+Okładka powstała w generatorze obrazów AI.
+Kod, teksty i modele statków powstały z pomocą AI (Claude).
