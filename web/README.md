@@ -170,3 +170,8 @@ Zasady i składy: `js/mining.js` (bez grafiki). Liczby dobrane na potrzeby gry.
 - Balans z 2026-12-27: `pow` to siła broni w rękach gracza, `guns` w rękach wroga. `STACK` ma wartości do sześciu sztuk tej samej broni (wcześniej piąta sztuka zerowała obrażenia). Podstawowa wiertnica wydobywa 1,2 t na godzinę (`RATE`).
 - Stare zapisy (bez `S.sk`): `reslot` zostawia najważniejszy sprzęt w slotach (statek, który miał broń, zachowuje w slocie co najmniej jedną), resztę przenosi do ładowni, a to, czego statek nie uniesie, zwraca w pieniądzach.
 - `python3 art/ships.py nornik rosomak` przelicza tylko podane modele.
+
+## Szukanie w stoczni
+
+Pole „Szukaj” (`#yFind`) stoi nad oknem stoczni i nie jest przerysowywane po zakupie. `found(S, tekst)` w `js/yard.js` przeszukuje broń, amunicję, sprzęt w ładowni, wyposażenie, pancerze, kondensatory, napędy i statki. Wielkość liter i polskie znaki nie mają znaczenia, a ostatnia litera dłuższego słowa może się różnić. Kolejność: trafienie w nazwie, w innych słowach (`WORDS`), w opisie; trafienia z opisu pokazują się tylko wtedy, gdy nie ma lepszych.
+Zakup z wyników używa tych samych działań co reszta stoczni i zawsze dotyczy statku pilota. Broń trafia do pierwszego wolnego gniazda, a bez wolnego slotu do ładowni. Amunicję kupuje się jednym naciśnięciem: `ammo` to jedna porcja (`ammoLot`), `ammof` uzupełnia do pełna albo na tyle, na ile wystarczy pieniędzy (`ammoFill`). Pozostałe zakupy wymagają potwierdzenia.
